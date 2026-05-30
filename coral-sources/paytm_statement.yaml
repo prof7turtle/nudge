@@ -1,0 +1,49 @@
+name: paytm_statement
+version: 0.1.0
+dsl_version: 3
+backend: file
+
+description: >
+  Paytm personal transaction history from a downloaded CSV statement.
+  Covers UPI payments, bill payments, recharges, and refunds.
+
+test_queries:
+  - SELECT transaction_details, amount FROM paytm_statement.transactions LIMIT 1
+  - SELECT tags, COUNT(*) FROM paytm_statement.transactions GROUP BY tags
+
+tables:
+  - name: transactions
+    description: All Paytm transactions including UPI, bills, recharges, refunds.
+    format: csv
+    source:
+      location: "file://{{input.PAYTM_CSV_PATH}}"
+      glob: "**/*.csv"
+    columns:
+      - name: transaction_date
+        type: Utf8
+      - name: transaction_time
+        type: Utf8
+      - name: transaction_details
+        type: Utf8
+      - name: other_transaction_details
+        type: Utf8
+      - name: your_account
+        type: Utf8
+      - name: amount
+        type: Utf8
+      - name: upi_ref_no
+        type: Utf8
+      - name: order_id
+        type: Utf8
+      - name: remarks
+        type: Utf8
+      - name: tags
+        type: Utf8
+      - name: comment
+        type: Utf8
+
+inputs:
+  PAYTM_CSV_PATH:
+    kind: variable
+    hint: "Absolute path to folder containing your Paytm CSV. Example: /home/user/nudge/paytm-data/"
+    default: "./paytm-data/"
