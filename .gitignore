@@ -7,6 +7,5 @@ backend/dist/
 !.env.example
 !**/.env.example
 backend/.env
-paytm-data/
 .DS_Store
 *.log
